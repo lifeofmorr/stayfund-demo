@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayFund — fund a pet's wait, not a general pool</title>
+<meta name="description" content="StayFund predicts how long a shelter pet is likely to wait for adoption and turns that wait into a concrete, costed care plan anyone can sponsor. Demo for the PetFinder.my AI Fur Good hackathon — all payments simulated.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">🐾 StayFund</a>
+  <nav>
+    <a href="#/">Add a pet</a>
+    <a href="#/dashboard">Shelter dashboard</a>
+  </nav>
+  <span class="demo-badge">DEMO · all payments simulated</span>
+</header>
+
+<main id="view">
+  <section class="card loading">
+    <h1>Loading the StayFund model…</h1>
+    <p>The adoption-wait model runs entirely in your browser (a 2,500-tree
+    LightGBM ensemble compiled to JSON — no server, no API calls). One moment.</p>
+  </section>
+</main>
+
+<footer>
+  <p><b>StayFund</b> — an entry to the PetFinder.my <i>AI Fur Good</i> Kaggle
+  hackathon. The model is trained on PetFinder.my's historical listings
+  (14,993 pets) and runs 100% client-side: inference costs ≈ RM 0 per visitor.</p>
+  <p>Every donation on this page is a <b>simulation</b> — no real money moves,
+  no payment is processed. Care costs are shelter-configurable defaults
+  (food RM 25/wk, boarding RM 15/wk, vaccination RM 60, deworming RM 30,
+  neutering RM 120).</p>
+  <p class="photo-note">Demo pet profiles are real historical listings; the
+  photos are illustrative and do not depict those animals. Photos (all
+  <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>
+  via Wikimedia Commons): kitten by Dimitri Houtteman; white puppy via
+  Pixabay (no name provided); Staffordshire Bull Terrier puppy by
+  Olga Fučíková. Full credits: <code>img/CREDITS.md</code>.</p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
