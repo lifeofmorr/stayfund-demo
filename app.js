@@ -52,7 +52,8 @@ function makePet(profile, photo, img) {
   store.pets[pet.id] = pet; store.order.push(pet.id); saveStore();
   return pet;
 }
-if (!store.order.length) makePet(MILO, SF.DEFAULT_PHOTO, null); // seed, as the Flask app does
+// Seed (Milo) happens in the fetch handler below, once MODEL exists —
+// seeding here would call predictAdoption on a null model and halt the script.
 
 /* ---------- helpers ---------- */
 const $view = document.getElementById("view");
@@ -266,7 +267,7 @@ window.addEventListener("hashchange", render);
 
 fetch("model.json")
   .then((r) => { if (!r.ok) throw new Error("model.json HTTP " + r.status); return r.json(); })
-  .then((m) => { MODEL = m; render(); })
+  .then((m) => { MODEL = m; if (!store.order.length) makePet(MILO, SF.DEFAULT_PHOTO, null); render(); })
   .catch((e) => {
     $view.innerHTML = '<section class="card loading"><h1>Could not load the model</h1><p>' +
       esc(e.message) + "</p><p>Serve this folder over HTTP (e.g. <code>python3 -m http.server</code>) — " +
